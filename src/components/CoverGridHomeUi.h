@@ -18,8 +18,12 @@ class CoverGridHomeUi final : public UiAppHost {
   static constexpr int GRID_ROWS = 2;
   static constexpr int MAX_BOOKS = 1 + GRID_COLUMNS * GRID_ROWS;
   static_assert(MAX_BOOKS <= HomeCoverCache::MAX_COVERS);
+  // What the third tab opens; NONE hides it.
+  enum class SlotTab : uint8_t { NONE, PLUGINS, OPDS };
+
   explicit CoverGridHomeUi(GfxRenderer& renderer);
-  void begin(const std::vector<RecentBook>& books, bool hasOpds, bool hasContinueReading, bool hasMicroSlate = false);
+  void begin(const std::vector<RecentBook>& books, SlotTab slotTab, bool hasContinueReading,
+             bool hasMicroSlate = false);
   void refreshCoverPaths();
   void setSelection(int selection) { selected = selection; }
   int selectedAction(const MappedInputManager& input);
@@ -52,7 +56,7 @@ class CoverGridHomeUi final : public UiAppHost {
   int selected = 0;
   int pending = -1;
   int progress = -1;
-  bool hasOpds = false;
+  SlotTab slotTab = SlotTab::NONE;
   bool hasContinueReading = false;
   bool hasMicroSlate = false;  // last tab opens MicroSlate (dual boot)
   char progressText[12]{};
